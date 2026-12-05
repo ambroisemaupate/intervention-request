@@ -2,6 +2,12 @@
 
 All notable changes to *Intervention Request* will be documented in this file.
 
+## [4.1.3](https://github.com/ambroisemaupate/intervention-request/compare/4.1.2...4.1.3) - 2026-12-05
+
+### Bug Fixes
+
+- **(listener)** reset quality per request - ([69ea241](https://github.com/ambroisemaupate/intervention-request/commit/69ea241cd290f877d35ebec8dadc5cddf477e135)) - Ambroise Maupate
+
 ## [4.1.0](https://github.com/ambroisemaupate/intervention-request/compare/v4.0.5...v4.1.0) - 2024-09-08
 
 ### Features

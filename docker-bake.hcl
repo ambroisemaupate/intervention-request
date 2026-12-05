@@ -1,5 +1,5 @@
 variable "TAG" {
-    default = "4.1.2"
+    default = "4.1.3"
 }
 
 variable "IMAGE" {
