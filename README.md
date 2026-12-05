@@ -86,8 +86,8 @@ _AWS_ adapter only.
 version: '3'
 services:
     intervention:
-        image: ambroisemaupate/intervention-request:7.0.7
-        #image: ambroisemaupate/intervention-request:frankenphp-7.0.7
+        image: ambroisemaupate/intervention-request:7.0.8
+        #image: ambroisemaupate/intervention-request:frankenphp-7.0.8
         volumes:
             - cache:/app/public/assets
             ## If using local storage file system
