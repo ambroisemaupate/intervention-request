@@ -60,12 +60,13 @@ chown -R php:php /app
 curl -sSLf  https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions \
     --output /usr/local/bin/install-php-extensions
 chmod +x /usr/local/bin/install-php-extensions
+# ponytail: no imagick release builds on PHP 8.6 yet, use master until one does
 install-php-extensions \
     @composer-${COMPOSER_VERSION} \
-    apcu \
     exif \
     gd \
-    imagick \
+    $(php -r 'echo PHP_VERSION_ID >= 80600 ? "imagick/imagick@master" : "imagick";') \
+    mbstring \
     opcache \
     zip
 
@@ -203,12 +204,13 @@ chown -R php:php /app
 curl -sSLf  https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions \
     --output /usr/local/bin/install-php-extensions
 chmod +x /usr/local/bin/install-php-extensions
+# ponytail: no imagick release builds on PHP 8.6 yet, use master until one does
 install-php-extensions \
     @composer-${COMPOSER_VERSION} \
-    apcu \
     exif \
     gd \
-    imagick \
+    $(php -r 'echo PHP_VERSION_ID >= 80600 ? "imagick/imagick@master" : "imagick";') \
+    mbstring \
     opcache \
     zip
 
