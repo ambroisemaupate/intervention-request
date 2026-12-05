@@ -2,6 +2,12 @@
 
 All notable changes to *Intervention Request* will be documented in this file.
 
+## [7.0.8](https://github.com/ambroisemaupate/intervention-request/compare/v7.0.7...v7.0.8) - 2026-12-05
+
+### CI/CD
+
+- publish Docker images and GitHub release on tag - ([1ccc4be](https://github.com/ambroisemaupate/intervention-request/commit/1ccc4be56f55981db955e34a8f3da4829acec855)) - Ambroise Maupate
+
 ## [7.0.7](https://github.com/ambroisemaupate/intervention-request/compare/v7.0.6...v7.0.7) - 2026-12-05
 
 ### Bug Fixes
