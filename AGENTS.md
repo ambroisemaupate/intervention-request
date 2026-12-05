@@ -18,7 +18,7 @@ make test-functional   # tests/Functional only
 # single test
 docker compose run --rm --entrypoint= intervention php -d memory_limit=-1 vendor/bin/phpunit --filter testName tests/Processor/ImageFitProcessingTest.php
 
-make bake              # build and push multi-arch images (php-fpm+nginx and FrankenPHP)
+make bake              # build and push multi-arch images by hand (CI does it on each tag)
 ```
 
 CI (`.github/workflows/run-test.yml`) runs `phpunit tests/`, `php-cs-fixer check` (with `PHP_CS_FIXER_IGNORE_ENV=1`) and `phpstan analyse -c phpstan.neon` (level max, `src/` only).
@@ -44,4 +44,4 @@ Everything is wired through a Symfony `EventDispatcher` built inside `Interventi
 
 ## Releases
 
-git flow on GitHub: `hotfix/*` and `release/*` branches are started by a human. Changelog generated with git-cliff (`cliff.toml`), so commits follow Conventional Commits. Breaking changes go in `UPGRADE.md`.
+git flow on GitHub: `hotfix/*` and `release/*` branches are started by a human. Pushing a tag runs the tests then publishes the Docker images (`docker-publish` job, version taken from the tag without its `v`) and a GitHub release whose notes are the latest `CHANGELOG.md` entry (`github-release` job). Changelog generated with git-cliff (`cliff.toml`), so commits follow Conventional Commits. Breaking changes go in `UPGRADE.md`.
