@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace AM\InterventionRequest\Listener;
 
-use AM\InterventionRequest\Event\ImageSavedEvent;
 use AM\InterventionRequest\Event\RequestEvent;
-use AM\InterventionRequest\Event\ResponseEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
+/**
+ * Each request starts from the configured default quality: the effective
+ * quality only lives on the RequestEvent, never on this shared instance.
+ */
 final class QualitySubscriber implements EventSubscriberInterface
 {
     private int $quality;
@@ -21,49 +23,50 @@ final class QualitySubscriber implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
-            RequestEvent::class => ['onRequest', 100],
-            ImageSavedEvent::class => ['onImageSaved', 100],
-            ResponseEvent::class => 'onResponse',
+            RequestEvent::class => [
+                ['onRequest', 100],
+                // After every response producer
+                ['onRequestHandled', -1000],
+            ],
         ];
     }
 
+    /**
+     * Sets the default quality.
+     */
     public function setQuality(int $quality): QualitySubscriber
     {
-        if ($quality > 100 || $quality <= 0) {
-            throw new \InvalidArgumentException('Quality must be between 1 and 100');
-        }
-        $this->quality = $quality;
+        $this->quality = self::validate($quality);
 
         return $this;
     }
 
-    public function onResponse(ResponseEvent $event): void
+    private static function validate(int $quality): int
     {
-        $response = $event->getResponse();
-        $response->headers->set('X-IR-Quality', (string) $this->quality);
-        $event->setResponse($response);
+        if ($quality > 100 || $quality <= 0) {
+            throw new \InvalidArgumentException('Quality must be between 1 and 100');
+        }
+
+        return $quality;
     }
 
     public function onRequest(RequestEvent $requestEvent): void
     {
         if ($requestEvent->getRequest()->query->has('no_process')) {
             // Do not alter quality at image file save. but allow to post-process optimizer to use quality info.
-            $this->setQuality(100);
             $requestEvent->setQuality(100);
-        } else {
-            $quality = $requestEvent->getRequest()->get(
-                'quality',
-                $this->quality
-            );
-            if (\is_numeric($quality)) {
-                $this->setQuality(intval($quality));
-                $requestEvent->setQuality($this->quality);
-            }
+
+            return;
         }
+
+        $quality = $requestEvent->getRequest()->get('quality', $this->quality);
+        $requestEvent->setQuality(
+            \is_numeric($quality) ? self::validate(intval($quality)) : $this->quality
+        );
     }
 
-    public function onImageSaved(ImageSavedEvent $imageSavedEvent): void
+    public function onRequestHandled(RequestEvent $requestEvent): void
     {
-        $imageSavedEvent->setQuality($this->quality);
+        $requestEvent->getResponse()?->headers->set('X-IR-Quality', (string) $requestEvent->getQuality());
     }
 }
