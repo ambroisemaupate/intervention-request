@@ -17,10 +17,16 @@ on:
 jobs:
     static-analysis-tests:
         runs-on: ubuntu-latest
+        # PHP 8.6 support is not guaranteed yet: its failures do not fail the workflow
+        continue-on-error: ${{ matrix.experimental }}
         strategy:
             fail-fast: false
             matrix:
                 php-version: ['8.2', '8.3', '8.4', '8.5']
+                experimental: [false]
+                include:
+                    - php-version: '8.6'
+                      experimental: true
         steps:
             - uses: actions/checkout@v4
             # Image hashes in tests depend on GD/libjpeg builds: run in the same image as `make test`

@@ -2,6 +2,12 @@
 
 All notable changes to *Intervention Request* will be documented in this file.
 
+## [7.0.9](https://github.com/ambroisemaupate/intervention-request/compare/v7.0.8...v7.0.9) - 2026-12-06
+
+### CI/CD
+
+- test on PHP 8.6, build Docker image on it, record 8.6 image hashes ([#38](https://github.com/ambroisemaupate/intervention-request/issues/38)) - ([de92d9c](https://github.com/ambroisemaupate/intervention-request/commit/de92d9c73d73984e152e7abe8321afc5ce19afb7)) - Ambroise Maupate
+
 ## [7.0.8](https://github.com/ambroisemaupate/intervention-request/compare/v7.0.7...v7.0.8) - 2026-12-05
 
 ### CI/CD

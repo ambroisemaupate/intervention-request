@@ -13,7 +13,7 @@ final class ImageCropResizedProcessingTest extends ImageProcessingTestCase
         $this->processedImageHash(
             new CropResizedProcessor(),
             '/rhino.webp',
-            'b1df5c456d33069f8e8fea650f995bbe',
+            \PHP_VERSION_ID >= 80600 ? 'c1936cfe5dea023d7220deccb16a70c1' : 'b1df5c456d33069f8e8fea650f995bbe',
             [
                 'crop' => '1x1',
                 'width' => '1000',
