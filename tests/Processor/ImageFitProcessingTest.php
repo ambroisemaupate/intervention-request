@@ -13,7 +13,7 @@ final class ImageFitProcessingTest extends ImageProcessingTestCase
         $this->processedImageHash(
             new FitProcessor(),
             '/rhino.webp',
-            'adf5dc307d7ee97ac06964b6c8210485',
+            \PHP_VERSION_ID >= 80600 ? '2b5b305cd8a20d52261f5a34cfabba23' : 'adf5dc307d7ee97ac06964b6c8210485',
             ['fit' => '500x500', 'quality' => '80'],
         );
     }

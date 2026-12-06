@@ -11,7 +11,7 @@ class ImageFitFunctionalTest extends InterventionRequestTestCase
      */
     public function test(): void
     {
-        $expectedMd5 = 'a543141705444fe939f60aa68f013dd7';
+        $expectedMd5 = \PHP_VERSION_ID >= 80600 ? 'f19703e93d053f41408503f6377f7cb6' : 'a543141705444fe939f60aa68f013dd7';
         $request = $this->generateRequest('http://localhost/assets/f500x500/rhino.webp');
         $response = $this->interventionRequest->handleRequest($request);
         $actualMd5 = $this->getResponseFileMd5($response);
