@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository.
 
 ## What this is
 
-`ambroisemaupate/intervention-request`: a PHP library (and Docker image) that resizes/transforms images on the fly from URL query params (or short URLs like `/assets/f100x100-q50/photo.jpg`), on top of `intervention/image` v3, with a file cache. Open source on GitHub. PHP >= 8.2, CI matrix 8.2 to 8.5, plus 8.6 allowed to fail (image md5 differ, imagick from master).
+`ambroisemaupate/intervention-request`: a PHP library (and Docker image) that resizes/transforms images on the fly from URL query params (or short URLs like `/assets/f100x100-q50/photo.jpg`), on top of `intervention/image` v3, with a file cache. Open source on GitHub. PHP >= 8.2, CI matrix 8.2 to 8.5, plus 8.6 allowed to fail (imagick from master, its own image md5 in tests).
 
 ## Commands
 

@@ -11,7 +11,7 @@ class ImageSharpenFunctionalTest extends InterventionRequestTestCase
      */
     public function test(): void
     {
-        $expectedMd5 = 'c9915c11c2d2b321ca72cada1832999b';
+        $expectedMd5 = \PHP_VERSION_ID >= 80600 ? '371303f4a6572162a71d62f6babff2a4' : 'c9915c11c2d2b321ca72cada1832999b';
         $request = $this->generateRequest('http://localhost/assets/s100-f1000x1000/testUHD.jpg');
         $response = $this->interventionRequest->handleRequest($request);
         $actualMd5 = $this->getResponseFileMd5($response);
