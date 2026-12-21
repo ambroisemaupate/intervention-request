@@ -2,6 +2,12 @@
 
 All notable changes to *Intervention Request* will be documented in this file.
 
+## [7.0.10](https://github.com/ambroisemaupate/intervention-request/compare/v7.0.9...v7.0.10) - 2026-12-21
+
+### Bug Fixes
+
+- **(docker)** bump PHP to 8.5.14 and Composer to 2.11.4 ([#39](https://github.com/ambroisemaupate/intervention-request/issues/39)) - ([2779ca9](https://github.com/ambroisemaupate/intervention-request/commit/2779ca996bb95ef5b6c288a1fa4922d5adc3be15)) - Eliot
+
 ## [7.0.9](https://github.com/ambroisemaupate/intervention-request/compare/v7.0.8...v7.0.9) - 2026-12-06
 
 ### CI/CD
