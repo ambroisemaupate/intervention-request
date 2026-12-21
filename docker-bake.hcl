@@ -3,7 +3,7 @@ variable "REGISTRY" {
 }
 
 variable "VERSION" {
-    default = "7.0.9"
+    default = "7.0.10"
 }
 
 group "default" {
