@@ -1,3 +1,14 @@
+# Upgrade to the next release
+
+## Breaking changes
+
+- The `frankenphp` Docker images are now built on [Google distroless](https://github.com/GoogleContainerTools/distroless) (`gcr.io/distroless/base-debian13`): they only ship FrankenPHP, the PHP extensions, `jpegoptim`, `pngquant` and their libraries. There is no shell, package manager, compiler nor Composer anymore, and `/app` is owned by root and read-only (only `/app/public/images` and `/app/public/assets` are writable by user `1000`).
+    - Run the garbage collector with `frankenphp php-cli bin/intervention gc:launch` instead of `bin/intervention gc:launch`.
+    - `docker exec … sh` no longer works: debug with the `gcr.io/distroless/base-debian13:debug` image (busybox) or with the `frankenphp-dev` target.
+    - You can no longer extend the image with `apt-get` or `install-php-extensions`: build your own image from this repository's `frankenphp-build` stage.
+    - The entrypoint is `frankenphp run --config /etc/frankenphp/Caddyfile` (no more `docker-php-entrypoint`).
+- The `php` images (nginx, PHP-FPM, cron) do not change.
+
 # Upgrade to v7.0
 
 ## Breaking changes
