@@ -65,6 +65,7 @@ docker run -v "/my/images/folder:/app/public/images:ro" -p 8080:80/tcp ambroisem
 
 Garbage collector runs every hour as a `crontab` job and will purge cache files created more than `$IR_GC_TTL` seconds ago.
 You still can execute it manually using `docker compose exec -u www-data intervention bin/intervention gc:launch` command.
+The `frankenphp` images have no cron nor shell: run `docker compose exec intervention frankenphp php-cli bin/intervention gc:launch` on a schedule.
 
 ### Use local file-system or a distant one
 
