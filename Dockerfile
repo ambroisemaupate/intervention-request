@@ -60,6 +60,13 @@ chown -R php:php /app
 curl -sSLf  https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions \
     --output /usr/local/bin/install-php-extensions
 chmod +x /usr/local/bin/install-php-extensions
+# PHP 8.6 images ship no PEAR and pear.php.net serves an empty installer: take it from its GitHub mirror
+if ! command -v pecl >/dev/null; then
+    curl -sSLf https://raw.githubusercontent.com/pear/pearweb_phars/master/install-pear-nozlib.phar \
+        --output /tmp/install-pear.phar
+    php -n /tmp/install-pear.phar -d "$(php-config --prefix)/lib/php" -b "$(php-config --prefix)/bin"
+    rm /tmp/install-pear.phar
+fi
 # ponytail: no imagick release builds on PHP 8.6 yet, use master until one does
 install-php-extensions \
     @composer-${COMPOSER_VERSION} \
@@ -204,6 +211,13 @@ chown -R php:php /app
 curl -sSLf  https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions \
     --output /usr/local/bin/install-php-extensions
 chmod +x /usr/local/bin/install-php-extensions
+# PHP 8.6 images ship no PEAR and pear.php.net serves an empty installer: take it from its GitHub mirror
+if ! command -v pecl >/dev/null; then
+    curl -sSLf https://raw.githubusercontent.com/pear/pearweb_phars/master/install-pear-nozlib.phar \
+        --output /tmp/install-pear.phar
+    php -n /tmp/install-pear.phar -d "$(php-config --prefix)/lib/php" -b "$(php-config --prefix)/bin"
+    rm /tmp/install-pear.phar
+fi
 # ponytail: no imagick release builds on PHP 8.6 yet, use master until one does
 install-php-extensions \
     @composer-${COMPOSER_VERSION} \
